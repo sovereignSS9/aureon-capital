@@ -78,6 +78,31 @@
     <p class="small">Accrual posts every 24h. Term is the lock before penalty-free exit.</p>
   </section>
 
+  <section id="fund">
+    <p class="eyebrow">Fund an account</p>
+    <h2>Send USDT. Quote the code.</h2>
+    <p class="lede">Pick the network you're sending on. Send only the matching asset — a wrong-network send needs manual recovery.</p>
+
+    <div class="net-tabs" role="tablist" aria-label="Network">
+      <button class="net-tab" role="tab" aria-selected="true" data-net="trc20">USDT TRC20</button>
+      <button class="net-tab" role="tab" aria-selected="false" data-net="erc20">USDT ERC20</button>
+      <button class="net-tab" role="tab" aria-selected="false" data-net="btc">BTC</button>
+    </div>
+
+    <div class="panel">
+      <p class="addr" id="addr">—</p>
+      <div class="addr-meta">
+        <span id="addr-net">TRC20 · Tron</span>
+        <button class="copy-btn" id="copy" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="qr qr-empty" id="qr">QR from live address</div>
+
+    <p class="order-code"><strong>Order code</strong>Include your code in the transfer memo if the wallet supports one, then quote it to the desk. Deposits without a code are matched manually and take longer.</p>
+    <p class="small">Minimum matches your tier. Under-minimum sends are returned less network fees.</p>
+  </section>
+
 </main>
 
 <script src="/app.js" defer></script>
