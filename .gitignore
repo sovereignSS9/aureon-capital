@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+dist/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
