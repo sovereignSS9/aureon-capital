@@ -54,7 +54,8 @@ Tiers and minimums, by deposit size:
 | Signature | $5,000 | 19 |
 | Private | $25,000 | by introduction |
 
-- Daily rate per tier: read the live tier table in index.html. It is the source of truth.
+- Rate per tier: read the live tier table in index.html. It is the source of truth.
+  Rates are monthly (3.2 / 3.8 / 4.4 / bespoke) with 30 / 60 / 90 / 180-day terms.
   Do not invent or "realise" a rate.
 - Performance share: 20%, taken from returns, not principal.
 - Withdrawal: request in Telegram, settled within 24 hours. No lock-up, no exit fee.
@@ -68,29 +69,32 @@ Section order, fixed:
 
 1. hero
 2. `#tiers`
-3. funding block
+3. funding block (`#fund`)
 4. `#how`
 5. `#ledger` — button `#open-ledger`, table, inflow split
-6. `#funds`
-7. `#identity`
-8. `#stack`
-9. `#faq`
-10. closing CTA
-11. footer
-12. `dialog#ledger-sheet` — after `#ledger`
+6. `dialog#ledger-sheet` — immediately after `#ledger`
+7. `#funds`
+8. `#identity`
+9. `#stack`
+10. `#faq`
+11. closing CTA
+12. footer
 
-IDs and class names are load-bearing. `.hops` / `.hop` / `.leak` / `.fix` are used by both
-`#funds` and `#identity`. Do not rename them, do not add CSS for a class with no element.
+IDs and class names are load-bearing. `.hops` / `.hop` / `.leak` / `.fix` belong to `#funds`;
+`.layers` / `.layer` / `.catch` belong to `#identity`; `.stack` / `.stack-total` / `.ladder`
+belong to `#stack`. Do not rename them, do not add CSS for a class with no element.
 
 ## 6. Architecture
 
 - `styles.css` — theme variables, layout, sheet, feed, chart, reduced-motion block.
 - `app.js` — theme toggle, ref capture, network tabs, copy, ledger table render, chart
-  render, deposit feed, sheet control. One IIFE-free flat file. `PCTS` is the single
-  array behind both table and chart; never a second source of truth.
+  render, deposit feed, sheet control. Wrapped in one outer IIFE, split into seven
+  `guard()` blocks so a failure in one logs `[aureon] <name>` and leaves the rest running.
+  `LEDGER_PCTS` is the single array behind both table and chart; never a second source.
 - Feed: 4 hardcoded seed rows so the sheet is never empty, then 5–11s jittered arrivals,
   600ms cubic ease-out count-up, DOM capped at 5, paused when the tab is hidden and when
-  the sheet is closed.
+  the sheet is closed. The feed block listens for the `aureon:open` event the sheet block
+  dispatches, so the two never call into each other directly.
 - `docs/funds-path.md`, `docs/identity-layers.md` — the reasoning behind `#funds` and
   `#identity`. The page is terser than the doc on purpose. If a hop is cut from the page,
   it must be cut from the doc in the same commit.
@@ -99,13 +103,13 @@ IDs and class names are load-bearing. `.hops` / `.hop` / `.leak` / `.fix` are us
 
 | # | Defect | Status |
 |---|---|---|
-| 1 | `t.me/REPLACE_HANDLE` in closing CTA | open, blocks launch |
+| 1 | `t.me/REPLACE_HANDLE` in both CTAs | open, blocks launch |
 | 2 | Three addresses in `NETS` are fake | open, blocks launch |
 | 3 | QR says "QR from live address" | open, blocks launch |
 | 4 | Feed and inflow split are sample data | accepted, must stay labelled |
-| 5 | Deploy is a Worker; README describes Pages + D1 | unresolved, not urgent |
-| 6 | Step two reads "Engine trades" in sheet, "The desk runs it" on page | pick one, sheet should follow page |
-| 7 | Deposit rows: addresses + tier tags in sheet, dates + networks in table | sheet is the stronger format; keep it there |
+| 5 | Deploy is a Worker; README previously described Pages + D1 | resolved, README corrected |
+| 6 | Step two wording differed between sheet and page | resolved, sheet says "The desk runs it" |
+| 7 | Deposit rows differed between sheet and table | settled, address-plus-tag format ships |
 
 ## 8. Launch blocker nobody should re-litigate
 
@@ -132,11 +136,13 @@ Run before reporting anything done:
 
 - `grep -c 'id="funds"' index.html` → 1
 - `grep -c '^\.hop{' styles.css` → 1
-- every `.hop` / `.leak` / `.fix` rule has a matching element
+- every `.hop` / `.leak` / `.fix` / `.layer` / `.catch` / `.ladder` rule has a matching element
 - `?ref=test` survives a reload; theme persists; light on first visit
 - sheet: focus trapped, Escape closes, backdrop closes
-- feed halts on tab hide and on close
+- feed seeds on open, halts on tab hide and on close
+- reduced motion: static rows, full path, no pulse
 - page readable with JS off
+- console clean, no `[aureon]` warnings
 - no external URL anywhere except `t.me` links
 
 ## 11. Working rules
