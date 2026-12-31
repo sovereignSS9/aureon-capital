@@ -1,5 +1,7 @@
 # Aureon Capital
 
+Read HANDOVER.md before touching anything.
+
 Static frontend + Cloudflare Pages Functions. Mobile-first, single column.
 
 ## Deploy
