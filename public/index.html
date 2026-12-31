@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aureon Capital — USDT-denominated vault</title>
 <meta name="description" content="3.8% monthly, accrued daily, settled in USDT. Segregated custody, T+0 settlement.">
-<meta name="theme-color" content="#05080a">
+<meta name="theme-color" content="#f4f2ee">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+
+<div class="topbar">
+  <a class="mark" href="#top">Aureon Capital</a>
+  <button class="theme-btn" id="theme" type="button" aria-label="Toggle theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+  </button>
+</div>
 
 <main>
 
@@ -42,7 +51,8 @@
       <div><dt>Uptime, 12 mo</dt><dd>99.98%</dd></div>
     </dl>
   </section>
-<section class="tiers-sec" id="tiers">
+
+  <section class="tiers-sec" id="tiers">
     <p class="eyebrow">Vault tiers</p>
     <h2>Four sizes. One desk.</h2>
     <p class="lede">Minimums, terms and monthly accrual by tier. Seats are capped per tier so the desk stays inside strategy capacity.</p>
@@ -126,6 +136,9 @@
     <p class="eyebrow">Ledger</p>
     <h2>Thirty days, posted daily.</h2>
     <p class="lede">Daily accrual on a $1,000 position at the Prime rate. Sample figures until the watcher is live.</p>
+
+    <button class="ledger-open" id="open-ledger" type="button">Open the live ledger <span>Streaming</span></button>
+
     <p class="mono small" id="ledger-total">—</p>
 
     <div class="table-wrap">
@@ -142,6 +155,140 @@
       <li class="stream"><span>23 Dec · TRC20</span><b>250 USDT</b></li>
       <li class="stream"><span>21 Dec · BTC</span><b>1,000 USDT</b></li>
     </ul>
+  </section>
+
+  <dialog class="sheet" id="ledger-sheet" aria-labelledby="sheet-title">
+    <div class="grip"></div>
+    <button class="sheet-x" type="button" aria-label="Close">×</button>
+    <div class="sheet-body">
+      <p class="eyebrow">Ledger</p>
+      <h2 id="sheet-title">Deposits, streaming<span class="live-dot"></span></h2>
+      <p class="lede">Newest first. Balances compound at the Prime rate, net of the desk's cut.</p>
+
+      <div class="chart-head"><span class="k">30-day balance</span><span class="v" id="chart-total">+0.00%</span></div>
+      <svg id="drawer-chart" viewBox="0 0 340 116" preserveAspectRatio="none" aria-hidden="true">
+        <path id="da" fill="var(--green)" fill-opacity=".10" stroke="none"/>
+        <path id="dl" fill="none" stroke="var(--green)" stroke-width="1.6"/>
+      </svg>
+      <div class="axis"><span>26 Nov</span><span>26 Dec</span></div>
+
+      <ul class="feed" id="feed"></ul>
+      <p class="foot">Sample feed. Addresses and amounts are illustrative until the watcher lands.</p>
+
+      <ol class="steps">
+        <li class="step"><h3>Fund a vault</h3><p>Send USDT on the network you picked, over your tier minimum, with your order code quoted.</p></li>
+        <li class="step"><h3>The desk runs it</h3><p>Your capital joins the pooled book across 41 live strategies. Accrual posts every 24 hours.</p></li>
+        <li class="step"><h3>Withdraw</h3><p>Request settlement any time after your term clears. It clears T+0 to the address you funded from.</p></li>
+      </ol>
+
+      <div class="closing">
+        <a class="btn btn-primary" data-tg href="https://t.me/REPLACE_HANDLE" rel="noopener">Open a position</a>
+      </div>
+    </div>
+  </dialog>
+
+  <section id="funds">
+    <p class="eyebrow">Funds path</p>
+    <h2>Five hops. Every one leaks.</h2>
+    <p class="lede">The route money takes from you to the desk. Nothing here is private — the chain shows all of it. These are the minimum practices that stop the desk's own wallet becoming a map.</p>
+
+    <ol class="hops">
+      <li class="hop">
+        <h3>On-ramp</h3>
+        <p>The payer buys USDT with local currency on an exchange or P2P desk.</p>
+        <p class="leak"><strong>Leak</strong>The exchange holds the KYC and can freeze the withdrawal mid-conversation.</p>
+        <p class="fix"><strong>Fix</strong>Buy before you message. Say which venue you use, so a held withdrawal is expected.</p>
+      </li>
+      <li class="hop">
+        <h3>Network choice</h3>
+        <p>The rail the asset moves on.</p>
+        <p class="leak"><strong>Leak</strong>ERC20 costs dollars in gas, and a wrong-network send needs a manual sweep.</p>
+        <p class="fix"><strong>Fix</strong>TRC20 by default. ERC20 only above $1,000, where the fee stops mattering.</p>
+      </li>
+      <li class="hop">
+        <h3>Address</h3>
+        <p>The receiving address on the desk's side.</p>
+        <p class="leak"><strong>Leak</strong>One reused address lets anyone cluster every deposit and total the book.</p>
+        <p class="fix"><strong>Fix</strong>One address per order code, rotated. Never one per tier.</p>
+      </li>
+      <li class="hop">
+        <h3>Consolidation</h3>
+        <p>Movement from the receiving wallet to settlement.</p>
+        <p class="leak"><strong>Leak</strong>Paying straight to settlement links both ends in a single public hop.</p>
+        <p class="fix"><strong>Fix</strong>Consolidate on a schedule, through an intermediate, never the same day.</p>
+      </li>
+      <li class="hop">
+        <h3>Off-ramp</h3>
+        <p>Conversion back to a bank balance.</p>
+        <p class="leak"><strong>Leak</strong>The bank. Every hop above is pseudonymous; an account number attaches a name.</p>
+        <p class="fix"><strong>Fix</strong>One off-ramp, one name. Splitting across banks contradicts itself.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="identity">
+    <p class="eyebrow">Identity layers</p>
+    <h2>Six places your name attaches.</h2>
+    <p class="lede">None of this conceals anything. It records who can see what, and where.</p>
+
+    <ul class="layers">
+      <li class="layer">
+        <h3>Exchange account</h3>
+        <p>Where the USDT comes from. Holds your passport, your address, and every withdrawal on the account.</p>
+        <p class="catch">One exchange, one purpose. Do not mix desk deposits with other withdrawals.</p>
+      </li>
+      <li class="layer">
+        <h3>Withdrawal record</h3>
+        <p>The exchange's own log. Destination address, tied to your name, visible to the venue and any subpoena.</p>
+        <p class="catch">Assume the log is permanent. Rotation makes it show separate destinations, not one book.</p>
+      </li>
+      <li class="layer">
+        <h3>On-chain address</h3>
+        <p>The sending wallet. Exposes balance, history, and every other desk you have paid from it.</p>
+        <p class="catch">A wallet used for the desk is used for nothing else.</p>
+      </li>
+      <li class="layer">
+        <h3>Telegram handle</h3>
+        <p>The channel the deal happens on. Sits beside your deposit in the desk's message history.</p>
+        <p class="catch">Message from the account you intend to keep. No switching handles mid-position.</p>
+      </li>
+      <li class="layer">
+        <h3>Order code</h3>
+        <p>Nothing public — but it is the join between the chain and the chat.</p>
+        <p class="catch">Keep the code out of public channels. It is the one string that links both halves.</p>
+      </li>
+      <li class="layer">
+        <h3>Off-ramp account</h3>
+        <p>The bank the money finally lands in. A legal name, attached to the whole chain behind it.</p>
+        <p class="catch">One account for desk proceeds. A second contradicts the first.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="stack">
+    <p class="eyebrow">Zero-dollar stack</p>
+    <h2>What runs this for nothing.</h2>
+    <p class="lede">Every component is on a free tier that does not expire. The site costs nothing to serve and nothing to keep up.</p>
+
+    <div class="stack">
+      <p class="stack-total">$0 / month, all in</p>
+      <dl>
+        <div><dt>Hosting</dt><dd>Cloudflare, free</dd></div>
+        <div><dt>Chain reads</dt><dd>Tronscan, free</dd></div>
+        <div><dt>Channel</dt><dd>Telegram, free</dd></div>
+        <div><dt>Dependencies</dt><dd>none</dd></div>
+        <div><dt>Page weight</dt><dd>one CSS, one JS</dd></div>
+      </dl>
+    </div>
+
+    <p class="eyebrow">First dollar ladder</p>
+    <p class="small">Spend in this order. Each rung removes a manual step, not a cosmetic one.</p>
+    <ol class="ladder">
+      <li>Domain, ~$12/yr. Removes the workers.dev subdomain from the pitch.</li>
+      <li>One wallet per order code. Removes the clustering problem at hop 3 of the funds path.</li>
+      <li>Watcher host, ~$5/mo. Replaces the sample feed with the chain and the fixed addresses with generated ones.</li>
+      <li>Dedicated RPC, ~$25/mo. Only once the free Tronscan limit starts dropping reads.</li>
+    </ol>
   </section>
 
   <section id="faq" class="faq">
@@ -173,7 +320,7 @@
     <p class="eyebrow">Open positions</p>
     <h2>Seats close when the vault fills.</h2>
     <p class="lede">Funding is open on all four tiers. Core has the most room; Private desk does not.</p>
-    <a class="btn btn-primary" href="https://t.me/REPLACE_HANDLE" rel="noopener">Message the desk on Telegram</a>
+    <a class="btn btn-primary" data-tg href="https://t.me/REPLACE_HANDLE" rel="noopener">Message the desk on Telegram</a>
     <p class="small">Codes are issued by the desk, not by this page. Replies inside a few hours.</p>
   </section>
 
